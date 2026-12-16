@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Observational Notebook: The Eight Phases of the Moon</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --rag-paper: #f3ede0;
+      --rag-paper-shade: #e7decb;
+      --iron-gall: #221d19;
+      --ink-faded: #574d44;
+      --pencil-graphite: #6e675f;
+      --prussian-night: #16212e;
+      --prussian-deep: #0e1620;
+      --burnt-sienna: #9c462b;
+      --ochre-wash: #c89d54;
+    }
+
+    body {
+      background-color: var(--rag-paper);
+      color: var(--iron-gall);
+      font-family: 'EB Garamond', Georgia, serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse at 20% 10%, rgba(200, 157, 84, 0.08), transparent 45%),
+        radial-gradient(ellipse at 85% 75%, rgba(156, 70, 43, 0.06), transparent 50%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='ragFiber'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23ragFiber)' opacity='0.065'/%3E%3C/svg%3E");
+    }
+
+    .font-serif-book {
+      font-family: 'EB Garamond', Georgia, serif;
+    }
+
+    .font-pencil {
+      font-family: 'Caveat', cursive;
+    }
+
+    .font-mono-log {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Subtle horizontal notebook ruling lines */
+    .notebook-ruled {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(34, 29, 25, 0.065) 32px
+      );
+    }
+
+    /* Prussian-ink nocturnal plate box */
+    .nocturnal-plate {
+      background-color: var(--prussian-night);
+      background-image:
+        radial-gradient(circle at 35% 30%, rgba(39, 57, 79, 0.75) 0%, rgba(14, 22, 32, 0.96) 80%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='inkGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23inkGrain)' opacity='0.08'/%3E%3C/svg%3E");
+      border: 1.5px solid var(--iron-gall);
+      box-shadow:
+        inset 0 0 0 3px rgba(243, 237, 224, 0.14),
+        4px 5px 0px rgba(34, 29, 25, 0.16);
+    }
+
+    /* Tactile entry frame with uneven ink border */
+    .journal-entry {
+      background-color: rgba(248, 244, 235, 0.78);
+      border: 1px solid rgba(34, 29, 25, 0.28);
+      box-shadow: 3px 4px 0px rgba(34, 29, 25, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .journal-entry:hover {
+      transform: translate(-2px, -2px);
+      border-color: var(--iron-gall);
+      box-shadow: 5px 6px 0px rgba(34, 29, 25, 0.16);
+    }
+
+    /* Stamp effect */
+    .catalog-stamp {
+      border: 1.5px solid var(--burnt-sienna);
+      color: var(--burnt-sienna);
+      transform: rotate(-1.8deg);
+      letter-spacing: 0.08em;
+    }
+
+    /* Unfolded field sheet modal */
+    .field-folio {
+      background-color: #f6f1e6;
+      background-image:
+        linear-gradient(to right, rgba(156, 70, 43, 0.18) 1px, transparent 1px),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, rgba(34, 29, 25, 0.055) 28px),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='folioGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23folioGrain)' opacity='0.06'/%3E%3C/svg%3E");
+      background-size: 36px 100%, 100% 28px, 200px 200px;
+      background-position: 28px 0, 0 0, 0 0;
+      border: 1.5px solid var(--iron-gall);
+      box-shadow: 0 24px 60px rgba(14, 22, 32, 0.55), 8px 8px 0px rgba(34, 29, 25, 0.25);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e7decb;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8c8071;
+      border: 2px solid #e7decb;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #221d19;
+    }
+  </style>
+</head>
+<body class="min-h-screen notebook-ruled relative selection:bg-[#9c462b]/20 selection:text-[#221d19]">
+
+  <!-- Top Archival Notebook Running Header & Quick-Jump Moon Strip -->
+  <header class="sticky top-0 z-30 bg-[#f3ede0]/95 backdrop-blur-sm border-b border-[#221d19]/25">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-2.5 flex flex-col md:flex-row items-center justify-between gap-2">
+      <!-- Left Running Title -->
+      <div class="flex items-baseline gap-3">
+        <span class="font-mono-log text-xs text-[#9c462b] font-medium">FOLIO IV.</span>
+        <h1 class="font-serif-book text-lg sm:text-xl font-bold tracking-tight text-[#221d19]">
+          Selenographia: Observational Notes on the Moon
+        </h1>
+        <span class="hidden lg:inline font-pencil text-lg text-[#6e675f] italic">
+          — drawn from the refractor, 29.53d synodic cycle
+        </span>
+      </div>
+
+      <!-- Clickable Hand-Inked Phase Index Strip -->
+      <nav aria-label="Jump to lunar phase plate" class="flex items-center gap-1 sm:gap-2 overflow-x-auto max-w-full py-0.5">
+        <span class="font-pencil text-base text-[#6e675f] mr-1 hidden sm:inline">Plates:</span>
+        <div id="topNavMoons" class="flex items-center gap-1 sm:gap-1.5">
+          <!-- Populated with mini hand-inked canvas moons -->
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Right-Margin Pencil Degree Scale Tracker (Desktop) -->
+  <aside aria-label="Elongation degree scale" class="fixed right-3 xl:right-7 top-1/2 -translate-y-1/2 z-20 hidden md:flex flex-col items-end">
+    <div class="bg-[#f3ede0]/90 border border-[#221d19]/30 px-2.5 py-3 shadow-sm flex flex-col items-center gap-2">
+      <span class="font-pencil text-sm text-[#6e675f] leading-none">Elong.</span>
+      <div id="sideTrackerDots" class="flex flex-col items-center gap-2.5 my-1">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="w-4 h-px bg-[#221d19]/30"></div>
+      <span id="sideDegreeReadout" class="font-mono-log text-[11px] text-[#9c462b] font-medium">0°</span>
+    </div>
+  </aside>
+
+  <!-- Editorial Broadsheet Title Block -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-8 pt-10 pb-8 border-b-2 border-[#221d19]">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+      <div class="lg:col-span-8">
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+          <span class="catalog-stamp font-mono-log text-[11px] uppercase px-2 py-0.5 font-medium">
+            Observatory Log • Plate Series A
+          </span>
+          <span class="font-pencil text-xl text-[#6e675f]">
+            "Every night the terminator shifts roughly 12.2° westward across the lunar seas."
+          </span>
+        </div>
+        <h2 class="font-serif-book text-4xl sm:text-5xl md:text-6xl font-bold text-[#221d19] leading-[1.06] tracking-tight">
+          The Eight Phases of the Lunar Cycle
+        </h2>
+      </div>
+
+      <div class="lg:col-span-4 lg:border-l lg:border-[#221d19]/25 lg:pl-6">
+        <p class="text-base sm:text-lg text-[#3b332c] leading-relaxed">
+          Scroll down the sheet to follow the Moon as it waxes from dark conjunction to full opposition and wanes back toward dawn. <strong class="font-semibold text-[#221d19] underline decoration-[#9c462b] decoration-1 underline-offset-4">Click any sketch</strong> to inspect its field sheet, orbital geometry, and tide notes.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Two-Column Asymmetric Sketchbook Layout -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-8 py-10 pb-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+      <!-- LEFT COLUMN (5 cols): Sticky Live Observational Plate (Starts at Fig. I New Moon & updates on scroll) -->
+      <div class="lg:col-span-5 lg:sticky lg:top-20 z-20">
+        <figure class="bg-[#f7f2e7] border border-[#221d19] p-4 sm:p-5 shadow-[5px_6px_0px_rgba(34,29,25,0.14)] relative">
+          <!-- Top Plate Header -->
+          <div class="flex items-center justify-between border-b border-[#221d19]/25 pb-2 mb-3">
+            <span class="font-mono-log text-xs uppercase tracking-wider text-[#221d19]" id="heroStageBadge">
+              FIG. I — CONJUNCTION (0°)
+            </span>
+            <span class="font-mono-log text-xs text-[#9c462b] font-medium" id="heroDayBadge">
+              Day 0.0 / 29.5
+            </span>
+          </div>
+
+          <!-- Nocturnal Prussian-Ink Sky Plate with Interactive Hand-Inked Canvas -->
+          <button
+            id="heroMoonButton"
+            type="button"
+            aria-label="Open field notes for current moon phase"
+            class="nocturnal-plate group relative w-full aspect-square max-w-[340px] mx-auto flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#9c462b]"
+          >
+            <!-- Corner registration crosshairs -->
+            <span class="absolute top-2 left-2.5 font-mono-log text-[10px] text-[#f3ede0]/45 select-none">+ N</span>
+            <span class="absolute top-2 right-2.5 font-mono-log text-[10px] text-[#f3ede0]/45 select-none">W +</span>
+            <span class="absolute bottom-2 left-2.5 font-mono-log text-[10px] text-[#f3ede0]/45 select-none">+ E</span>
+            <span class="absolute bottom-2 right-2.5 font-mono-log text-[10px] text-[#f3ede0]/45 select-none">S +</span>
+
+            <!-- High-DPI Hand-Inked & Stippled Moon Canvas -->
+            <canvas
+              id="heroMoonCanvas"
+              width="520"
+              height="520"
+              class="w-[88%] h-[88%] transition-transform duration-300 group-hover:scale-[1.03]"
+            ></canvas>
+
+            <!-- Handwritten Hover Prompt -->
+            <span class="absolute bottom-3 right-3 bg-[#f3ede0] text-[#221d19] border border-[#221d19] px-2.5 py-0.5 font-pencil text-base shadow-sm group-hover:bg-[#9c462b] group-hover:text-[#f3ede0] transition-colors">
+              Open field notes ↗
+            </span>
+          </button>
+
+          <!-- Caption & Pencil Scale Below Plate -->
+          <figcaption class="mt-4">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 id="heroPhaseTitle" class="font-serif-book text-2xl sm:text-3xl font-bold text-[#221d19]">
+                New Moon
+              </h3>
+              <span id="heroPhaseLatin" class="font-serif-book italic text-base text-[#574d44]">
+                Novilunium
+              </span>
+            </div>
+
+            <!-- Hand-drawn Style Ruler Bar for Illumination -->
+            <div class="mt-3 pt-2.5 border-t border-[#221d19]/20">
+              <div class="flex justify-between items-center text-xs font-mono-log text-[#574d44] mb-1">
+                <span>ILLUMINATED FRACTION</span>
+                <span id="heroIlluminationText" class="text-[#221d19] font-semibold">0% (0.00)</span>
+              </div>
+              <div class="w-full h-2.5 bg-[#e5dcc9] border border-[#221d19]/60 relative overflow-hidden">
+                <div id="heroIlluminationBar" class="h-full bg-[#221d19] transition-all duration-100" style="width: 1%;"></div>
+              </div>
+            </div>
+
+            <p id="heroViewingHint" class="mt-2.5 font-pencil text-xl text-[#9c462b] leading-snug">
+              ↳ Rises &amp; sets with the Sun; hidden in daylight glare.
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- RIGHT COLUMN (7 cols): Staggered Asymmetric Observational Entries (Fig. II through Fig. VIII) -->
+      <div class="lg:col-span-7 space-y-12 sm:space-y-16" id="moonStationsContainer">
+        <!-- Populated dynamically with staggered journal entries -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Unfolded Field Sheet Modal -->
+  <div
+    id="moonModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalPhaseTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-[#0e1620]/75 backdrop-blur-[2px]"
+  >
+    <div class="field-folio relative w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 sm:p-8 pl-10 sm:pl-12 text-[#221d19]">
+      <!-- Top Folio Metadata & Close Button -->
+      <div class="flex items-center justify-between border-b border-[#221d19]/30 pb-3 mb-5">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="catalog-stamp font-mono-log text-xs px-2 py-0.5 font-medium" id="modalPlateNumber">
+            PLATE I OF VIII
+          </span>
+          <span class="font-mono-log text-xs text-[#574d44]" id="modalLunarDay">
+            SYNODIC DAY 0 – 1.5
+          </span>
+        </div>
+
+        <button
+          id="closeModalBtn"
+          type="button"
+          aria-label="Close field sheet"
+          class="px-2.5 py-1 border border-[#221d19] bg-[#f3ede0] hover:bg-[#221d19] hover:text-[#f3ede0] font-mono-log text-xs transition-colors cursor-pointer"
+        >
+          [ESC / CLOSE]
+        </button>
+      </div>
+
+      <!-- Specimen Header + Interactive Canvas Controls -->
+      <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-6">
+        <div class="flex flex-col items-center flex-shrink-0">
+          <div class="nocturnal-plate w-40 h-40 sm:w-44 sm:h-44 flex items-center justify-center p-2">
+            <canvas id="modalMoonCanvas" width="360" height="360" class="w-full h-full"></canvas>
+          </div>
+          <!-- Interactive Sketch Overlay Toggles -->
+          <div class="mt-2 flex items-center gap-1.5">
+            <button
+              id="toggleConstructionBtn"
+              type="button"
+              class="px-2 py-0.5 text-xs font-mono-log border border-[#221d19]/50 bg-[#ebe2cf] hover:bg-[#221d19] hover:text-[#f3ede0] transition-colors cursor-pointer"
+              title="Toggle compass construction lines"
+            >
+              + Compass Lines
+            </button>
+          </div>
+        </div>
+
+        <div class="text-center sm:text-left flex-1">
+          <p id="modalPronunciation" class="font-pencil text-xl text-[#9c462b]">
+            Novilunium • /njuː muːn/
+          </p>
+          <h2 id="modalPhaseTitle" class="font-serif-book text-3xl sm:text-4xl font-bold text-[#221d19] leading-tight">
+            New Moon
+          </h2>
+          <p id="modalTagline" class="mt-2 text-lg italic text-[#3b332c] leading-snug">
+            The silent conjunction where Sun and Moon share the same celestial longitude.
+          </p>
+
+          <dl class="mt-4 grid grid-cols-2 gap-2 border-t border-b border-[#221d19]/20 py-2.5 text-left">
+            <div>
+              <dt class="font-mono-log text-[10px] uppercase text-[#6e675f]">Illumination</dt>
+              <dd id="modalIllumination" class="font-serif-book text-lg font-bold text-[#221d19]">0%</dd>
+            </div>
+            <div>
+              <dt class="font-mono-log text-[10px] uppercase text-[#6e675f]">Best Observation</dt>
+              <dd id="modalViewingTime" class="font-serif-book text-base font-semibold text-[#221d19]">Daytime</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Observational Body Notes -->
+      <div class="space-y-5 text-base sm:text-lg leading-relaxed text-[#29231e]">
+        <!-- Orbital Geometry Section -->
+        <div class="border border-[#221d19]/25 bg-[#efe8d8]/80 p-4">
+          <h3 class="font-mono-log text-xs uppercase tracking-wider text-[#9c462b] font-semibold mb-2">
+            I. Celestial Geometry &amp; Terminator Position
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <p id="modalAstronomyText" class="md:col-span-7 text-base leading-relaxed"></p>
+            <div class="md:col-span-5 flex flex-col items-center bg-[#f8f4eb] border border-[#221d19]/30 p-2">
+              <div id="modalOrbitDiagram" class="w-full max-w-[190px] h-28"></div>
+              <span class="font-pencil text-sm text-[#574d44]">Fig. A — Sun–Earth–Moon Angle</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tides & Observer Window -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="border-l-2 border-[#221d19] pl-3.5">
+            <h4 class="font-mono-log text-xs uppercase tracking-wider text-[#574d44] mb-1">II. Ocean &amp; Tidal Pull</h4>
+            <p id="modalTidesText" class="text-base"></p>
+          </div>
+          <div class="border-l-2 border-[#9c462b] pl-3.5">
+            <h4 class="font-mono-log text-xs uppercase tracking-wider text-[#574d44] mb-1">III. Horizon Schedule</h4>
+            <p id="modalScheduleText" class="text-base"></p>
+          </div>
+        </div>
+
+        <!-- Historical & Almanac Margin Note -->
+        <div class="bg-[#ebe2cf] border border-dashed border-[#221d19]/45 p-3.5">
+          <span class="font-pencil text-xl text-[#9c462b] block mb-0.5">Almanac &amp; Historical Marginalia:</span>
+          <p id="modalFolkloreText" class="italic text-base text-[#2b241f]"></p>
+        </div>
+      </div>
+
+      <!-- Bottom Folio Page Turn Controls -->
+      <div class="mt-6 pt-4 border-t border-[#221d19]/25 flex items-center justify-between gap-2">
+        <button
+          id="prevPhaseBtn"
+          type="button"
+          class="px-3.5 py-1.5 border border-[#221d19] bg-[#f3ede0] hover:bg-[#221d19] hover:text-[#f3ede0] font-serif-book font-semibold text-sm sm:text-base transition-colors cursor-pointer"
+        >
+          ← Prior Plate
+        </button>
+        <span class="font-pencil text-lg text-[#6e675f] hidden sm:inline">Turn Folio Leaf</span>
+        <button
+          id="nextPhaseBtn"
+          type="button"
+          class="px-3.5 py-1.5 border border-[#221d19] bg-[#f3ede0] hover:bg-[#221d19] hover:text-[#f3ede0] font-serif-book font-semibold text-sm sm:text-base transition-colors cursor-pointer"
+        >
+          Next Plate →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Colophon Footer -->
+  <footer class="border-t border-[#221d19]/25 bg-[#ebe2cf] py-8 px-4 text-center">
+    <p class="font-serif-book text-lg font-semibold text-[#221d19]">
+      Colophon — Selenographia Observational Notebook
+    </p>
+    <p class="font-pencil text-xl text-[#574d44] mt-1">
+      Hand-stippled &amp; cross-hatched after 19th-century refractor plates.
+    </p>
+  </footer>
+
+  <script>
+    /**
+     * Observational Data for all 8 Lunar Phases
+     */
+    const MOON_PHASES = [
+      {
+        id: 'new-moon',
+        index: 0,
+        plate: 'PLATE I',
+        roman: 'Fig. I',
+        name: 'New Moon',
+        latin: 'Novilunium',
+        pronunciation: '/njuː muːn/',
+        cycleStage: 'CONJUNCTION (0°)',
+        elongation: '0°',
+        lunarDay: 'Day 0.0 – 1.5',
+        illumination: 0,
+        phaseValue: 0.0,
+        viewingShort: 'Rises & sets with the Sun; hidden in daylight glare.',
+        marginNote: 'Look for faint ash-gray Earthshine just after sunset on Day 1.5.',
+        tagline: 'The silent conjunction where Sun and Moon share the same celestial longitude.',
+        summary: 'Positioned between Earth and the Sun, the Moon’s sunlit face turns wholly away from our telescopes, leaving only a dark disk outlined by faint Earthshine.',
+        astronomy: 'During New Moon, the Moon sits in conjunction with the Sun. Because the lunar orbit is tilted by roughly 5.1° to the ecliptic, the Moon usually passes slightly north or south of the solar disk; only when alignment crosses a node do we witness a solar eclipse.',
+        tides: 'Spring Tides: Solar and lunar gravity pull along the same axis, producing the month’s highest high tides and lowest ebbs.',
+        schedule: 'Rises near 06:00, crosses the meridian at local Noon, and sets around 18:00. Ideal dark-sky nights for faint nebulae.',
+        folklore: 'In lunar calendars worldwide—Babylonian, Hebrew, Chinese, and Islamic—the first sighting of the slender evening crescent after New Moon marks the birth of the month.',
+        orbitAngleDeg: 0
+      },
+      {
+        id: 'waxing-crescent',
+        index: 1,
+        plate: 'PLATE II',
+        roman: 'Fig. II',
+        name: 'Waxing Crescent',
+        latin: 'Luna Crescens',
+        pronunciation: '/ˈwæks.ɪŋ ˈkres.ənt/',
+        cycleStage: 'WAXING (45° E)',
+        elongation: '45°',
+        lunarDay: 'Day 3.7',
+        illumination: 24,
+        phaseValue: 0.125,
+        viewingShort: 'Low in the western twilight sky after sunset.',
+        marginNote: 'Leonardo da Vinci sketched this exact "ash-light" glow around 1508.',
+        tagline: 'A slender silver horn emerging in the amber twilight just after dusk.',
+        summary: 'Moving eastward from the Sun, a narrow sliver of sunlight catches the eastern limb while sunlight reflected off Earth’s clouds softly illuminates the dark portion.',
+        astronomy: 'At 45° east of the Sun, low-angle sunlight rakes across Mare Crisium and the rugged eastern crater walls, throwing long, ink-black shadows across the lunar plains.',
+        tides: 'Moderating Tides: As the angle between Sun and Moon widens, extreme spring tides gradually ease toward average range.',
+        schedule: 'Rises mid-morning (~09:00), gleams in the western dusk sky, and sets around 21:00.',
+        folklore: 'Known to early observers as the "Young Moon," its appearance with "the old Moon in her arms" was long read by sailors as a sign of clear coastal weather.',
+        orbitAngleDeg: 45
+      },
+      {
+        id: 'first-quarter',
+        index: 2,
+        plate: 'PLATE III',
+        roman: 'Fig. III',
+        name: 'First Quarter',
+        latin: 'Quadratura Prima',
+        pronunciation: '/fɜːst ˈkwɔː.tər/',
+        cycleStage: 'EASTERN QUADRATURE (90°)',
+        elongation: '90°',
+        lunarDay: 'Day 7.4',
+        illumination: 50,
+        phaseValue: 0.25,
+        viewingShort: 'High overhead at sunset; sets near midnight.',
+        marginNote: 'Prime evening telescope phase: shadows along the terminator are razor-sharp.',
+        tagline: 'Half-illuminated and crisp, standing at a right angle to Earth and Sun.',
+        summary: 'One quarter of the lunar orbit is complete. The terminator cuts straight down the center of the disk, throwing the Apennine mountain range into stark relief.',
+        astronomy: 'At 90° eastern elongation, sunlight strikes the central meridian sideways. Craters like Ptolemaeus, Alphonsus, and Arzachel appear as deep ink-filled bowls along the shadow line.',
+        tides: 'Neap Tides: Sun and Moon pull at perpendicular 90° angles, partially canceling one another to yield gentle, minimal tidal swings.',
+        schedule: 'Rises around Noon, stands due south at Sunset, and dips below the western horizon near Midnight.',
+        folklore: '19th-century almanacs advised sowing above-ground crops between New Moon and First Quarter, believing rising moonlight drew sap upward.',
+        orbitAngleDeg: 90
+      },
+      {
+        id: 'waxing-gibbous',
+        index: 3,
+        plate: 'PLATE IV',
+        roman: 'Fig. IV',
+        name: 'Waxing Gibbous',
+        latin: 'Luna Gibbosa Crescens',
+        pronunciation: '/ˈwæks.ɪŋ ˈɡɪb.əs/',
+        cycleStage: 'WAXING GIBBOUS (135°)',
+        elongation: '135°',
+        lunarDay: 'Day 11.1',
+        illumination: 78,
+        phaseValue: 0.375,
+        viewingShort: 'Rises mid-afternoon; dominates the evening sky.',
+        marginNote: 'Copernicus crater & Mare Imbrium emerge cleanly into morning sunlight.',
+        tagline: 'Swelling with silver light as morning breaks across the Sea of Showers.',
+        summary: 'From the Latin "gibbus" (hump-backed), over three-quarters of the Moon’s face is now lit as the terminator advances toward the western ocean.',
+        astronomy: 'Now 135° east of the Sun, sunlight floods Mare Imbrium, illuminates the terraced walls of Copernicus, and picks out the bright ejecta streaks of Aristarchus.',
+        tides: 'Building Tides: Tidal ranges strengthen once more as Sun, Earth, and Moon approach linear opposition.',
+        schedule: 'Rises in the afternoon (~15:00), shines through the evening hours, and sets around 03:00.',
+        folklore: 'Country observers called these bright evenings "lantern nights," when travelers could follow unpaved roads without carrying a tallow lamp.',
+        orbitAngleDeg: 135
+      },
+      {
+        id: 'full-
